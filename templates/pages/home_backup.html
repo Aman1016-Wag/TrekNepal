@@ -1,0 +1,610 @@
+﻿
+{% extends "base.html" %}
+
+{% block title %}Home | TrekNepal{% endblock %}
+
+{% block meta_description %}
+Explore Nepal's beautiful trekking destinations, travel guides and Himalayan adventures with TrekNepal.
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="home-hero mb-5">
+    <div class="hero-content">
+        <span class="hero-tag">YOUR HIMALAYAN ADVENTURE STARTS HERE</span>
+
+        <h1>
+            Discover the
+            <span>Beauty of Nepal</span>
+        </h1>
+
+        <p>
+            Explore breathtaking mountain trails, peaceful valleys
+            and unforgettable trekking destinations across Nepal.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/treks/" class="btn btn-primary btn-lg">
+                Explore Treks →
+            </a>
+
+            <a href="/blog/" class="btn btn-outline-light btn-lg">
+                Travel Guides
+            </a>
+        </div>
+
+        <div class="hero-highlights">
+            <span>⛰ Himalayan adventures</span>
+            <span>🌿 Beautiful destinations</span>
+            <span>🥾 Explore at your pace</span>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        {% if featured_treks %}
+            {% if featured_treks.0.cover_image %}
+                <img
+                    src="{{ featured_treks.0.cover_image.url }}"
+                    alt="{{ featured_treks.0.name }}"
+                >
+            {% endif %}
+        {% endif %}
+
+        <div class="hero-image-caption">
+            <span>Explore the Himalayas</span>
+            <strong>Nepal awaits you.</strong>
+        </div>
+    </div>
+</section>
+
+
+<!-- INTRODUCTION -->
+<section class="intro-section mb-5">
+    <div class="section-label">EXPLORE NEPAL</div>
+
+    <h2>Find Your Next Adventure</h2>
+
+    <p>
+        From the world's highest mountains to beautiful Himalayan valleys,
+        Nepal offers unforgettable experiences for every traveller.
+        Discover your next journey with TrekNepal.
+    </p>
+</section>
+
+
+<!-- FEATURED TREKS -->
+<section class="featured-section mb-5">
+
+    <div class="section-heading">
+        <div>
+            <div class="section-label">DESTINATIONS</div>
+            <h2>Popular Trekking Adventures</h2>
+            <p>Discover some of Nepal's most beautiful trekking routes.</p>
+        </div>
+
+        <a href="/treks/" class="view-all-link">
+            View all treks →
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        {% for trek in featured_treks %}
+        <div class="col-md-6 col-lg-4">
+
+            <article class="trek-card h-100">
+
+                <div class="trek-card-image">
+
+                    {% if trek.cover_image %}
+                        <img
+                            src="{{ trek.cover_image.url }}"
+                            alt="{{ trek.name }}"
+                            loading="lazy"
+                        >
+                    {% else %}
+                        <div class="trek-image-placeholder">
+                            Mountain Adventure
+                        </div>
+                    {% endif %}
+
+                    <span class="difficulty-badge">
+                        {{ trek.get_difficulty_display }}
+                    </span>
+                </div>
+
+                <div class="trek-card-content">
+
+                    <div class="trek-region">
+                        {{ trek.region }}
+                    </div>
+
+                    <h3>{{ trek.name }}</h3>
+
+                    <div class="trek-meta">
+                        <span>📅 {{ trek.duration_days }} days</span>
+                        <span>⛰ {{ trek.max_altitude_m }} m</span>
+                    </div>
+
+                    <a
+                        href="/treks/{{ trek.slug }}/"
+                        class="trek-card-link"
+                    >
+                        Explore Trek →
+                    </a>
+
+                </div>
+            </article>
+
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="empty-treks">
+                Trek destinations will appear here soon.
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</section>
+
+
+<!-- WHY TREKNEPAL -->
+<section class="why-section mb-5">
+
+    <div class="text-center mb-4">
+        <div class="section-label">WHY TREKNEPAL</div>
+        <h2>Everything You Need for Your Journey</h2>
+        <p>Useful information to help you explore Nepal with confidence.</p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <div class="feature-icon">🥾</div>
+                <h3>Trekking Adventures</h3>
+                <p>
+                    Discover trekking routes including Everest Base Camp,
+                    Annapurna, Langtang and more.
+                </p>
+                <a href="/treks/">Explore destinations →</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <div class="feature-icon">📖</div>
+                <h3>Travel Guides</h3>
+                <p>
+                    Learn about trekking seasons, preparation,
+                    packing lists and travelling in Nepal.
+                </p>
+                <a href="/blog/">Read travel guides →</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <div class="feature-icon">🗺️</div>
+                <h3>Plan Your Journey</h3>
+                <p>
+                    Understand trek difficulty, duration,
+                    altitude and the best seasons to visit.
+                </p>
+                <a href="/about/">Discover TrekNepal →</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FINAL CALL TO ACTION -->
+<section class="home-cta text-center">
+    <div class="section-label">YOUR NEXT ADVENTURE</div>
+
+    <h2>Ready to Explore Nepal?</h2>
+
+    <p>
+        Discover incredible destinations and start planning
+        your next Himalayan adventure.
+    </p>
+
+    <a href="/treks/" class="btn btn-light btn-lg">
+        Find Your Trek →
+    </a>
+</section>
+
+{% endblock %}
+
+/* ========================================
+   TREKNEPAL - HOMEPAGE DESIGN
+======================================== */
+
+/* Hero section */
+
+.home-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 35px;
+    align-items: center;
+    min-height: 480px;
+    padding: 55px;
+    overflow: hidden;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #10372c, #24634d);
+    color: #ffffff;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-tag,
+.section-label {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+}
+
+.hero-content h1 {
+    color: #ffffff;
+    font-size: clamp(2.5rem, 5vw, 4.4rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin-bottom: 22px;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: #e9b75e;
+}
+
+.hero-content > p {
+    max-width: 540px;
+    color: rgba(255,255,255,0.82);
+    font-size: 1.08rem;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.hero-buttons .btn {
+    border-radius: 10px;
+    padding: 13px 22px;
+    font-weight: 700;
+}
+
+.hero-buttons .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #172d23;
+}
+
+.hero-buttons .btn-primary:hover {
+    background: #efbd70;
+    border-color: #efbd70;
+}
+
+.hero-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 35px;
+    color: rgba(255,255,255,0.8);
+    font-size: 0.85rem;
+}
+
+.hero-image {
+    position: relative;
+    min-height: 360px;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #6b9984, #173e32);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.2);
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+}
+
+.hero-image-caption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 55px 24px 22px;
+    display: flex;
+    flex-direction: column;
+    color: #ffffff;
+    background: linear-gradient(transparent, rgba(0,0,0,0.75));
+}
+
+.hero-image-caption span {
+    font-size: 0.85rem;
+}
+
+.hero-image-caption strong {
+    font-size: 1.4rem;
+}
+
+
+/* Introduction */
+
+.intro-section {
+    max-width: 750px;
+    margin: 70px auto;
+    text-align: center;
+}
+
+.intro-section h2,
+.section-heading h2,
+.why-section h2 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    margin-bottom: 15px;
+}
+
+.intro-section p,
+.section-heading p,
+.why-section > div > p {
+    color: var(--muted);
+}
+
+
+/* Section heading */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.view-all-link {
+    color: var(--primary);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.view-all-link:hover,
+.trek-card-link:hover {
+    color: var(--accent);
+}
+
+
+/* Trek cards */
+
+.trek-card {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.trek-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(20,55,43,0.12);
+}
+
+.trek-card-image {
+    position: relative;
+    height: 235px;
+    overflow: hidden;
+    background: var(--primary-light);
+}
+
+.trek-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.trek-card:hover .trek-card-image img {
+    transform: scale(1.06);
+}
+
+.difficulty-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 6px 13px;
+    border-radius: 30px;
+    background: #ffffff;
+    color: var(--primary-dark);
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.trek-image-placeholder {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.trek-card-content {
+    padding: 23px;
+}
+
+.trek-region {
+    color: #9a793e;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.trek-card-content h3 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.trek-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    padding-bottom: 18px;
+}
+
+.trek-card-link {
+    display: inline-block;
+    color: var(--primary);
+    font-weight: 800;
+}
+
+.empty-treks {
+    padding: 35px;
+    border-radius: 15px;
+    background: var(--primary-light);
+    color: var(--primary);
+    text-align: center;
+}
+
+
+/* Feature cards */
+
+.why-section {
+    padding: 55px 35px;
+    border-radius: 22px;
+    background: #edf3ef;
+}
+
+.feature-card {
+    padding: 30px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.feature-icon {
+    font-size: 2rem;
+    margin-bottom: 18px;
+}
+
+.feature-card h3 {
+    font-size: 1.2rem;
+}
+
+.feature-card p {
+    color: var(--muted);
+    min-height: 80px;
+}
+
+.feature-card a {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+
+/* Final call to action */
+
+.home-cta {
+    padding: 65px 25px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #10372c, #24634d);
+    color: #ffffff;
+}
+
+.home-cta h2 {
+    color: #ffffff;
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+}
+
+.home-cta p {
+    max-width: 600px;
+    margin: 15px auto 25px;
+    color: rgba(255,255,255,0.8);
+}
+
+.home-cta .section-label {
+    color: #e9b75e;
+}
+
+.home-cta .btn {
+    color: var(--primary-dark);
+    border-radius: 10px;
+    padding: 13px 25px;
+    font-weight: 800;
+}
+
+
+/* Homepage responsive design */
+
+@media (max-width: 991px) {
+    .home-hero {
+        grid-template-columns: 1fr;
+        padding: 38px;
+    }
+
+    .hero-image {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 576px) {
+    .home-hero {
+        padding: 28px 22px;
+        border-radius: 17px;
+    }
+
+    .hero-content h1 {
+        letter-spacing: -1px;
+    }
+
+    .hero-highlights {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .hero-image,
+    .hero-image img {
+        min-height: 240px;
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .why-section {
+        padding: 35px 18px;
+    }
+
+    .feature-card {
+        padding: 23px;
+    }
+
+    .feature-card p {
+        min-height: auto;
+    }
+}

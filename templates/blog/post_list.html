@@ -1,0 +1,305 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Travel Guide | TrekNepal{% endblock %}
+
+{% block meta_description %}
+Discover trekking guides, travel tips, destination stories and helpful advice for exploring Nepal with TrekNepal.
+{% endblock %}
+
+{% block content %}
+
+<style>
+    .blog-hero {
+        padding: 55px 35px;
+        border-radius: 22px;
+        background: linear-gradient(135deg, #10372c, #24634d);
+        color: white;
+        margin-bottom: 45px;
+    }
+
+    .blog-hero h1 {
+        color: white;
+        font-size: clamp(2.2rem, 5vw, 3.5rem);
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .blog-hero p {
+        max-width: 650px;
+        color: rgba(255,255,255,.82);
+        font-size: 1.05rem;
+    }
+
+    .blog-label {
+        color: #e9b75e;
+        font-size: .78rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+    }
+
+    .blog-search {
+        background: white;
+        padding: 22px;
+        border-radius: 16px;
+        box-shadow: 0 8px 28px rgba(20,55,43,.07);
+        border: 1px solid #e5ebe7;
+        margin-bottom: 35px;
+    }
+
+    .blog-card {
+        height: 100%;
+        overflow: hidden;
+        background: white;
+        border: 1px solid #e5ebe7;
+        border-radius: 18px;
+        transition: .3s ease;
+    }
+
+    .blog-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 35px rgba(20,55,43,.12);
+    }
+
+    .blog-card-image {
+        height: 230px;
+        background: #e8f1ed;
+        overflow: hidden;
+    }
+
+    .blog-card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .4s ease;
+    }
+
+    .blog-card:hover .blog-card-image img {
+        transform: scale(1.05);
+    }
+
+    .blog-card-content {
+        padding: 23px;
+    }
+
+    .blog-category {
+        color: #9a793e;
+        font-size: .78rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .blog-card h2 {
+        font-size: 1.25rem;
+        line-height: 1.4;
+        margin: 10px 0;
+    }
+
+    .blog-card h2 a {
+        color: #10372c;
+    }
+
+    .blog-card h2 a:hover {
+        color: #d99b42;
+    }
+
+    .blog-excerpt {
+        color: #718078;
+        font-size: .93rem;
+    }
+
+    .blog-meta {
+        color: #718078;
+        font-size: .82rem;
+        border-top: 1px solid #e5ebe7;
+        padding-top: 15px;
+        margin-top: 18px;
+    }
+
+    .blog-read-more {
+        display: inline-block;
+        margin-top: 15px;
+        color: #174c3c;
+        font-weight: 800;
+    }
+
+    .blog-empty {
+        padding: 55px 25px;
+        text-align: center;
+        background: #e8f1ed;
+        border-radius: 18px;
+    }
+
+    @media(max-width:576px) {
+        .blog-hero {
+            padding: 35px 22px;
+        }
+
+        .blog-card-image {
+            height: 210px;
+        }
+    }
+</style>
+
+<section class="blog-hero">
+    <span class="blog-label">EXPLORE • LEARN • DISCOVER</span>
+
+    <h1>Nepal Travel Guide</h1>
+
+    <p>
+        Discover inspiring destinations, trekking advice, travel tips
+        and local stories to help you explore the beauty of Nepal.
+    </p>
+</section>
+
+<section class="blog-search">
+    <form method="get" action="{% url 'pages:blog' %}">
+        <div class="row g-3 align-items-end">
+
+            <div class="col-lg-6">
+                <label for="blogSearch" class="form-label fw-semibold">
+                    Search travel articles
+                </label>
+
+                <input
+                    type="search"
+                    class="form-control"
+                    id="blogSearch"
+                    name="q"
+                    placeholder="Search trekking guides, destinations..."
+                    value="{{ search_query }}"
+                >
+            </div>
+
+            <div class="col-lg-4">
+                <label for="blogCategory" class="form-label fw-semibold">
+                    Choose category
+                </label>
+
+                <select
+                    class="form-select"
+                    id="blogCategory"
+                    name="category"
+                >
+                    <option value="">All Categories</option>
+
+                    {% for category in categories %}
+                        <option
+                            value="{{ category.slug }}"
+                            {% if selected_category == category.slug %}selected{% endif %}
+                        >
+                            {{ category.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-lg-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    Search
+                </button>
+            </div>
+
+        </div>
+    </form>
+</section>
+
+<section>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <span class="section-label">TRAVEL STORIES</span>
+            <h2 class="mb-0">Latest Guides</h2>
+        </div>
+
+        <span class="text-muted small">
+            {{ posts|length }} article{{ posts|length|pluralize }}
+        </span>
+    </div>
+
+    {% if posts %}
+        <div class="row g-4">
+
+            {% for post in posts %}
+                <div class="col-md-6 col-lg-4">
+
+                    <article class="blog-card">
+
+                        <div class="blog-card-image">
+                            {% if post.cover_image %}
+                                <img
+                                    src="{{ post.cover_image.url }}"
+                                    alt="{{ post.title }}"
+                                    loading="lazy"
+                                >
+                            {% else %}
+                                <div class="trek-image-placeholder">
+                                    Travel Guide
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="blog-card-content">
+
+                            <span class="blog-category">
+                                {{ post.category.name }}
+                            </span>
+
+                            <h2>
+                                <a href="{% url 'pages:blog_detail' post.slug %}">
+                                    {{ post.title }}
+                                </a>
+                            </h2>
+
+                            <p class="blog-excerpt">
+                                {{ post.excerpt|truncatewords:24 }}
+                            </p>
+
+                            <div class="blog-meta">
+                                <div>
+                                    By {{ post.author.username }}
+                                </div>
+
+                                <div class="mt-1">
+                                    {% if post.published_at %}
+                                        {{ post.published_at|date:"M d, Y" }}
+                                    {% else %}
+                                        Recently published
+                                    {% endif %}
+
+                                    &nbsp;•&nbsp;
+                                    {{ post.comment_count }} comments
+                                </div>
+                            </div>
+
+                            <a
+                                href="{% url 'pages:blog_detail' post.slug %}"
+                                class="blog-read-more"
+                            >
+                                Read Full Guide →
+                            </a>
+
+                        </div>
+                    </article>
+
+                </div>
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+        <div class="blog-empty">
+            <h3>No travel guides found</h3>
+
+            <p class="text-muted mb-3">
+                There are no published articles matching your search.
+                Please try another search or category.
+            </p>
+
+            <a href="{% url 'pages:blog' %}" class="btn btn-primary">
+                View All Guides
+            </a>
+        </div>
+    {% endif %}
+</section>
+
+{% endblock %}

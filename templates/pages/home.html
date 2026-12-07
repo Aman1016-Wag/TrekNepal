@@ -1,0 +1,220 @@
+﻿
+{% extends "base.html" %}
+
+{% block title %}Home | TrekNepal{% endblock %}
+
+{% block meta_description %}
+Explore Nepal's beautiful trekking destinations, travel guides and Himalayan adventures with TrekNepal.
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="home-hero mb-5">
+    <div class="hero-content">
+        <span class="hero-tag">YOUR HIMALAYAN ADVENTURE STARTS HERE</span>
+
+        <h1>
+            Discover the
+            <span>Beauty of Nepal</span>
+        </h1>
+
+        <p>
+            Explore breathtaking mountain trails, peaceful valleys
+            and unforgettable trekking destinations across Nepal.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/treks/" class="btn btn-primary btn-lg">
+                Explore Treks →
+            </a>
+
+            <a href="/blog/" class="btn btn-outline-light btn-lg">
+                Travel Guides
+            </a>
+        </div>
+
+        <div class="hero-highlights">
+            <span>⛰ Himalayan adventures</span>
+            <span>🌿 Beautiful destinations</span>
+            <span>🥾 Explore at your pace</span>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        {% if featured_treks %}
+            {% if featured_treks.0.cover_image %}
+                <img
+                    src="{{ featured_treks.0.cover_image.url }}"
+                    alt="{{ featured_treks.0.name }}"
+                >
+            {% endif %}
+        {% endif %}
+
+        <div class="hero-image-caption">
+            <span>Explore the Himalayas</span>
+            <strong>Nepal awaits you.</strong>
+        </div>
+    </div>
+</section>
+
+
+<!-- INTRODUCTION -->
+<section class="intro-section mb-5">
+    <div class="section-label">EXPLORE NEPAL</div>
+
+    <h2>Find Your Next Adventure</h2>
+
+    <p>
+        From the world's highest mountains to beautiful Himalayan valleys,
+        Nepal offers unforgettable experiences for every traveller.
+        Discover your next journey with TrekNepal.
+    </p>
+</section>
+
+
+<!-- FEATURED TREKS -->
+<section class="featured-section mb-5">
+
+    <div class="section-heading">
+        <div>
+            <div class="section-label">DESTINATIONS</div>
+            <h2>Popular Trekking Adventures</h2>
+            <p>Discover some of Nepal's most beautiful trekking routes.</p>
+        </div>
+
+        <a href="/treks/" class="view-all-link">
+            View all treks →
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        {% for trek in featured_treks %}
+        <div class="col-md-6 col-lg-4">
+
+            <article class="trek-card h-100">
+
+                <div class="trek-card-image">
+
+                    {% if trek.cover_image %}
+                        <img
+                            src="{{ trek.cover_image.url }}"
+                            alt="{{ trek.name }}"
+                            loading="lazy"
+                        >
+                    {% else %}
+                        <div class="trek-image-placeholder">
+                            Mountain Adventure
+                        </div>
+                    {% endif %}
+
+                    <span class="difficulty-badge">
+                        {{ trek.get_difficulty_display }}
+                    </span>
+                </div>
+
+                <div class="trek-card-content">
+
+                    <div class="trek-region">
+                        {{ trek.region }}
+                    </div>
+
+                    <h3>{{ trek.name }}</h3>
+
+                    <div class="trek-meta">
+                        <span>📅 {{ trek.duration_days }} days</span>
+                        <span>⛰ {{ trek.max_altitude_m }} m</span>
+                    </div>
+
+                    <a
+                        href="/treks/{{ trek.slug }}/"
+                        class="trek-card-link"
+                    >
+                        Explore Trek →
+                    </a>
+
+                </div>
+            </article>
+
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="empty-treks">
+                Trek destinations will appear here soon.
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</section>
+
+
+<!-- WHY TREKNEPAL -->
+<section class="why-section mb-5">
+
+    <div class="text-center mb-4">
+        <div class="section-label">WHY TREKNEPAL</div>
+        <h2>Everything You Need for Your Journey</h2>
+        <p>Useful information to help you explore Nepal with confidence.</p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <div class="feature-icon">🥾</div>
+                <h3>Trekking Adventures</h3>
+                <p>
+                    Discover trekking routes including Everest Base Camp,
+                    Annapurna, Langtang and more.
+                </p>
+                <a href="/treks/">Explore destinations →</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <div class="feature-icon">📖</div>
+                <h3>Travel Guides</h3>
+                <p>
+                    Learn about trekking seasons, preparation,
+                    packing lists and travelling in Nepal.
+                </p>
+                <a href="/blog/">Read travel guides →</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <div class="feature-icon">🗺️</div>
+                <h3>Plan Your Journey</h3>
+                <p>
+                    Understand trek difficulty, duration,
+                    altitude and the best seasons to visit.
+                </p>
+                <a href="/about/">Discover TrekNepal →</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FINAL CALL TO ACTION -->
+<section class="home-cta text-center">
+    <div class="section-label">YOUR NEXT ADVENTURE</div>
+
+    <h2>Ready to Explore Nepal?</h2>
+
+    <p>
+        Discover incredible destinations and start planning
+        your next Himalayan adventure.
+    </p>
+
+    <a href="/treks/" class="btn btn-light btn-lg">
+        Find Your Trek →
+    </a>
+</section>
+
+{% endblock %}

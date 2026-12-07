@@ -1,0 +1,64 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Contact Us | TrekNepal{% endblock %}
+
+{% block meta_description %}
+Contact TrekNepal for questions about trekking destinations and travel guides in Nepal.
+{% endblock %}
+
+{% block content %}
+
+<section class="mb-5">
+    <h1 class="display-5 fw-bold">Contact Us</h1>
+
+    <p class="lead text-muted mt-3">
+        Have questions about trekking in Nepal?
+        We'd be happy to hear from you.
+    </p>
+</section>
+
+<section class="row g-4">
+
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <h3 class="card-title mb-3">Get in Touch</h3>
+
+                <p>
+                    For questions, suggestions or feedback about TrekNepal,
+                    please contact our team.
+                </p>
+
+                <p><strong>Platform:</strong> TrekNepal</p>
+                <p><strong>Location:</strong> Nepal</p>
+                <p><strong>Purpose:</strong> Trekking and travel information</p>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <h3 class="card-title mb-3">Explore TrekNepal</h3>
+
+                <p>
+                    Discover trekking destinations, read travel guides
+                    and learn more about Nepal.
+                </p>
+
+                <div class="d-grid gap-2">
+                    <a href="/treks/" class="btn btn-primary">Explore Treks</a>
+                    <a href="/blog/" class="btn btn-outline-primary">Read Our Blog</a>
+                    <a href="/about/" class="btn btn-outline-dark">About Us</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

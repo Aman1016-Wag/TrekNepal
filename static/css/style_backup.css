@@ -1,0 +1,196 @@
+
+/* ========================================
+   TREKNEPAL - GLOBAL DESIGN SYSTEM
+======================================== */
+
+:root {
+    --primary: #174c3c;
+    --primary-dark: #10372c;
+    --primary-light: #e8f1ed;
+    --accent: #d99b42;
+
+    --background: #f7f9f8;
+    --surface: #ffffff;
+    --text: #24332e;
+    --muted: #718078;
+    --border: #e5ebe7;
+
+    --shadow: 0 8px 28px rgba(20, 55, 43, 0.08);
+    --radius: 16px;
+}
+
+/* Global */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Main content */
+
+main.container {
+    padding-top: 40px !important;
+    padding-bottom: 60px !important;
+}
+
+/* Navigation */
+
+.trek-navbar {
+    background: var(--primary-dark);
+    padding: 16px 0;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
+}
+
+.trek-navbar .navbar-brand {
+    color: #ffffff;
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.trek-navbar .navbar-brand span {
+    color: var(--accent);
+}
+
+.trek-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.82);
+    font-weight: 600;
+    padding: 10px 15px !important;
+    transition: 0.25s ease;
+}
+
+.trek-navbar .nav-link:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.trek-navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Buttons */
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    border-radius: 10px;
+    padding: 11px 22px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Cards */
+
+.card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.card img {
+    object-fit: cover;
+}
+
+/* Headings */
+
+h1, h2, h3, h4, h5 {
+    color: var(--primary-dark);
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.text-muted {
+    color: var(--muted) !important;
+}
+
+/* Forms */
+
+.form-control,
+.form-select {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.2rem rgba(23, 76, 60, 0.12);
+}
+
+/* Footer */
+
+.trek-footer {
+    background: var(--primary-dark);
+    color: rgba(255, 255, 255, 0.8);
+    padding: 30px 0;
+    margin-top: auto;
+}
+
+.trek-footer p {
+    margin-bottom: 0;
+}
+
+.trek-footer strong {
+    color: #ffffff;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    main.container {
+        padding-top: 25px !important;
+        padding-bottom: 40px !important;
+    }
+
+    .trek-navbar {
+        padding: 12px 0;
+    }
+
+    .trek-navbar .navbar-brand {
+        font-size: 1.4rem;
+    }
+}

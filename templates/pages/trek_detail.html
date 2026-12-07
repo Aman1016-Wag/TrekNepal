@@ -1,0 +1,107 @@
+
+{% extends "base.html" %}
+
+{% block title %}Trek Details | TrekNepal{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <a href="/treks/" class="btn btn-outline-secondary">
+        ← Back to Treks
+    </a>
+</div>
+
+<div id="trek-loading" class="text-center py-5">
+    <div class="spinner-border text-primary"></div>
+    <p class="mt-3">Loading trek details...</p>
+</div>
+
+<div id="trek-error" class="alert alert-danger d-none">
+    Unable to load this trek. Please try again.
+</div>
+
+<div id="trek-details" class="d-none">
+
+    <h1 id="trek-name" class="display-5 fw-bold mb-3"></h1>
+
+    <p id="trek-region" class="lead text-muted"></p>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <h3 class="mb-3">Trek Information</h3>
+
+            <p><strong>Difficulty:</strong> <span id="trek-difficulty"></span></p>
+
+            <p><strong>Duration:</strong> <span id="trek-duration"></span> days</p>
+
+            <p><strong>Maximum Altitude:</strong> <span id="trek-altitude"></span> m</p>
+
+            <p><strong>Best Season:</strong> <span id="trek-season"></span></p>
+
+            <p><strong>Average Rating:</strong> <span id="trek-rating"></span></p>
+
+            <p><strong>Total Reviews:</strong> <span id="trek-reviews"></span></p>
+
+        </div>
+    </div>
+
+    <section class="mb-4">
+        <h3>About This Trek</h3>
+        <p id="trek-description"></p>
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const slug = "{{ trek_slug|escapejs }}";
+
+    const loading = document.getElementById("trek-loading");
+    const error = document.getElementById("trek-error");
+    const details = document.getElementById("trek-details");
+
+    fetch(`/api/v1/treks/${slug}/`)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Trek not found");
+            }
+            return response.json();
+        })
+        .then(trek => {
+
+            loading.classList.add("d-none");
+            details.classList.remove("d-none");
+
+            document.getElementById("trek-name").textContent = trek.name;
+            document.getElementById("trek-region").textContent = trek.region;
+            document.getElementById("trek-difficulty").textContent = trek.difficulty;
+            document.getElementById("trek-duration").textContent = trek.duration_days;
+            document.getElementById("trek-altitude").textContent = trek.max_altitude_m;
+            document.getElementById("trek-season").textContent = trek.best_season;
+
+            document.getElementById("trek-rating").textContent =
+                trek.average_rating ?? "Not rated";
+
+            document.getElementById("trek-reviews").textContent =
+                trek.review_count;
+
+            document.getElementById("trek-description").textContent =
+                trek.description;
+
+        })
+        .catch(err => {
+            console.error(err);
+            loading.classList.add("d-none");
+            error.classList.remove("d-none");
+        });
+
+});
+</script>
+
+{% endblock %}

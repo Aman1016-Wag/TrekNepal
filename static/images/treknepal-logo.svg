@@ -1,0 +1,18 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 110">
+  <title>TrekNepal Logo</title>
+
+  <g fill="none" stroke="#ffffff" stroke-width="5"
+     stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 77 L75 15 L103 44 L126 7 L190 77"/>
+    <path d="M48 77 L75 48 L91 64 L103 44"/>
+    <path d="M103 44 L126 7 L143 37 L158 25 L190 77"/>
+  </g>
+
+  <circle cx="166" cy="20" r="10" fill="#d99b42"/>
+
+  <text x="205" y="70"
+        font-family="Arial, sans-serif"
+        font-size="43"
+        font-weight="800"
+        fill="#ffffff">Trek<tspan fill="#d99b42">Nepal</tspan></text>
+</svg>
